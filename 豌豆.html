@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>提示：请在浏览器中打开</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+        .card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 24px;
+            padding: 32px 24px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .icon-wrapper {
+            margin-bottom: 20px;
+        }
+        .icon {
+            width: 64px;
+            height: 64px;
+            background: #f5f5f5;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #07c160; /* 微信绿 */
+        }
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+        .domain {
+            color: #07c160;
+            font-weight: 500;
+            font-size: 16px;
+            margin-bottom: 16px;
+            word-break: break-all;
+        }
+        .warning {
+            background: #fef7e8;
+            border-left: 4px solid #ff9800;
+            padding: 14px 12px;
+            border-radius: 12px;
+            text-align: left;
+            color: #5e4b3c;
+            font-size: 14px;
+            margin: 20px 0;
+        }
+        .steps {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 20px 16px;
+            border-radius: 16px;
+            margin: 20px 0;
+        }
+        .steps h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .steps ol {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        .steps li {
+            counter-increment: step-counter;
+            margin-bottom: 16px;
+            font-size: 15px;
+            color: #444;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.4;
+        }
+        .steps li::before {
+            content: counter(step-counter);
+            background: #07c160;
+            color: white;
+            font-weight: 500;
+            width: 22px;
+            height: 22px;
+            border-radius: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .steps li:last-child {
+            margin-bottom: 0;
+        }
+        .btn-copy {
+            background-color: #07c160;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 16px 20px;
+            font-size: 17px;
+            font-weight: 500;
+            width: 100%;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            box-shadow: 0 4px 10px rgba(7, 193, 96, 0.2);
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-copy:active {
+            background-color: #05a34f;
+        }
+        .btn-copy i {
+            margin-right: 8px;
+        }
+        .footer-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #eee;
+            padding-top: 16px;
+        }
+        .footer-note a {
+            color: #07c160;
+            text-decoration: none;
+        }
+        .hidden {
+            display: none;
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            z-index: 1000;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            opacity: 0;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="card" id="wechatTipCard">
+        <div class="icon-wrapper">
+            <span class="icon">🔒</span>
+        </div>
+        <h3>微信内访问受限</h3>
+        <div class="domain" id="targetDomain">https://wdreg.zgxd.shop/user/#/pages/index/index?parent_id=1838&shop_id=6&im_user_id=</div>
+        
+        <div class="warning">
+            ⚠️ 当前页面在微信中无法完整体验，请使用默认浏览器打开。
+        </div>
+
+        <div class="steps">
+            <h4>📱 操作步骤 (Android版微信)</h4>
+            <ol>
+                <li>点击页面右上角 <strong>···</strong> 菜单按钮</li>
+                <li>选择「<strong>在浏览器中打开</strong>」选项</li>
+                <li>自动跳转至默认浏览器，即可正常使用</li>
+            </ol>
+            <div style="font-size:14px; color:#888; margin-top:12px; border-top:1px dashed #ddd; padding-top:12px;">
+                若未自动跳转，可复制下方链接到浏览器打开
+            </div>
+        </div>
+
+        <button class="btn-copy" id="copyBtn">
+            <span>📋 复制链接</span>
+        </button>
+        
+        <div class="footer-note">
+            <span>微信 · 浏览器打开体验</span>
+        </div>
+    </div>
+
+    <!-- 简单toast提示 -->
+    <div id="toast" class="toast">链接已复制</div>
+
+    <script>
+        (function() {
+            const TARGET_URL = 'https://wdreg.zgxd.shop/user/#/pages/index/index?parent_id=1838&shop_id=6&im_user_id='; 
+            const TARGET_DOMAIN = new URL(TARGET_URL).hostname; // 自动提取域名显示
+
+            // 显示域名
+            document.getElementById('targetDomain').innerText = TARGET_DOMAIN;
+
+            // 检测是否在微信内置浏览器中
+            function isWeChat() {
+                var ua = navigator.userAgent.toLowerCase();
+                return ua.indexOf('micromessenger') !== -1;
+            }
+
+            // 如果不是微信，直接跳转到目标页面
+            if (!isWeChat()) {
+                // 为了避免跳转后本页消失，也可以采用延迟跳转，让用户看到提示再跳转？但一般直接跳转更好。
+                // 如果需要停留并提示“即将跳转”，可自行修改。这里直接跳转。
+                window.location.replace(TARGET_URL); // replace 不会产生历史记录
+                // 注意：如果是在某些不支持 replace 的环境，或者想保留本页，可以用 href
+                // window.location.href = TARGET_URL;
+                return; // 停止执行后续代码
+            }
+
+            // ---------- 以下代码只在微信中执行 ----------
+            
+            // 复制链接功能
+            const copyBtn = document.getElementById('copyBtn');
+            const toast = document.getElementById('toast');
+
+            function showToast(msg) {
+                toast.innerText = msg || '链接已复制';
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            }
+
+            copyBtn.addEventListener('click', function() {
+                // 复制 TARGET_URL 到剪贴板
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(TARGET_URL).then(function() {
+                        showToast('链接已复制');
+                    }).catch(function(err) {
+                        fallbackCopy();
+                    });
+                } else {
+                    fallbackCopy();
+                }
+
+                function fallbackCopy() {
+                    // 使用传统的 execCommand 方案
+                    const textarea = document.createElement('textarea');
+                    textarea.value = TARGET_URL;
+                    textarea.style.position = 'fixed';  // 防止滚动到屏幕外
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    try {
+                        const successful = document.execCommand('copy');
+                        if (successful) {
+                            showToast('链接已复制');
+                        } else {
+                            showToast('复制失败，请手动复制');
+                        }
+                    } catch (err) {
+                        showToast('复制失败，请手动复制');
+                    }
+                    document.body.removeChild(textarea);
+                }
+            });
+
+            // 可选：如果是iOS，调整步骤文案（可自行扩展）
+            if (navigator.userAgent.indexOf('iPhone') !== -1 || navigator.userAgent.indexOf('iPad') !== -1) {
+                // 简单将步骤标题改为 iOS 版，但实际 iOS 右上角也是 ... 按钮，可保持不变或微调
+                // 这里偷懒不处理，因为步骤基本相同
+            }
+        })();
+    </script>
+</body>
+</html>
